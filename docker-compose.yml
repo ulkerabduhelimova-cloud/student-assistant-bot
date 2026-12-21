@@ -1,0 +1,11 @@
+services:
+  deadline-bot:
+    build: .
+    container_name: deadline-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Baku
+    volumes:
+      - ./data:/app/data
