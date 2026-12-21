@@ -1,29 +1,37 @@
-# Student Assistant Bot (Deadline Xatırladıcı)
+# Student Assistant Bot
 
-Python, SQLite və Docker ilə hazırlanmış Telegram deadline xatırladıcı botu.
+Telegram üzərindən işləyən, tələbələrin tapşırıq və deadline-larını izləməyə kömək edən botdur. Lokal siyahı idarəetməsini (`bot.py`), planlı fon yoxlamasını (`apscheduler`) və Google Classroom API v1-dən (`classroom.py`) yalnız oxuma (`readonly`) icazəsi ilə kurs/tapşırıq məlumatlarının çəkilməsini birləşdirir.
 
-## Quraşdırma (Ubuntu VM)
-1. `sudo apt update && sudo apt install -y docker.io docker-compose-v2 git`
-2. `git clone <REPO_LINKI> && cd student-assistant-bot`
-3. `cp .env.example .env && nano .env` (BOT_TOKEN və ALLOWED_USER_IDS daxil edin)
-4. `docker compose up -d --build`
-5. Loqları yoxlamaq üçün: `docker compose logs -f`
+- **Bot adı / istifadəçi adı:** `@student_assistant_bot` *(əgər fərqlidirsə, real username ilə əvəz edin)*
 
+## Nə ilə yazılıb?
+- **Dil / Mühit:** Python
+- **İnteqrasiya:** Google Classroom API v1 (`courses.readonly`, `coursework.me.readonly`, OAuth2 `credentials.json` / `token.json`)
+- **Fon işləri:** `apscheduler` (`check_deadlines`)
+- **Yaddaş:** Lokal baza (SQLite / JSON)
+- **Konteynerləşdirmə:** Docker / Docker Compose (`Dockerfile`, `docker-compose.yml`)
 
+## Necə işə salınır?
+1. Reposu klonlayın və `.env.example` əsasında lokal `.env` yaradın (`.env`, `token.json` və `credentials.json` `.gitignore` ilə qorunur; GitHub-a əlavə edilmir).
+2. Təhlükəsizlik üçün əvvəlki testlərdə görünmüş Telegram bot tokenini və Google `client_secret`-i yeniləyin, sonra yeni `token.json` yaradın.
+3. **Lokal işə salma:** asılılıqları quraşdırıb `bot.py`-ni başladın.
+4. **Docker ilə işə salma:** `docker compose up -d --build` (və ya `Dockerfile` ilə yığım) vasitəsilə konteyneri işə salın.
 
+## Komanda və iş bölgüsü (50/50 — Bərabər Mürəkkəblik)
+Hər iki üzv Git, mühit/Docker, kod/API, təhlükəsizlik və sənədləşmə istiqamətlərinin hamısında eyni çətinlik səviyyəsində iştirak edib:
 
-## Komanda və İş Bölgüsü
+- **Ülkər (`ulkerabduhelimova-cloud`) — 50%**
+  - **Git:** Branch açma, commit/push sinxronizasiyası, `.gitignore` və `.env.example` yoxlanışı.
+  - **Mühit / Docker:** Konteynerin (`a50d86c0af07`) restart, log və mühit dəyişənlərinin ilkin yoxlanışı.
+  - **Kod və API:** `bot.py` əmrlərinin (`/start`, `/add`, `/list`, `/del`) sınağı və `classroom.py` çağırış axınının nəzərdən keçirilməsi.
+  - **Təhlükəsizlik və sənədləşmə:** Token/secret yenilənməsindən sonra lokal test qeydləri, README-nin bir hissəsi və demo ssenarisi.
 
-Layihədə Backend, Verilənlər Bazası, Təhlükəsizlik və DevOps işləri hər iki üzv arasında bərabər şəkildə bölünmüşdür:
+- **Bikə (`abdullayevabike2007-collab`) — 50%**
+  - **Git:** PR/commit nəzarəti, fayl təmizliyi, versiya və konfiqurasiya uyğunluğu.
+  - **Mühit / Docker:** `Dockerfile` / `docker-compose` uyğunluğunun yoxlanışı, log izləmə və açar rotasiyasından sonra mühitin təsdiqi.
+  - **Kod və API:** `classroom.py` və OAuth2 `readonly` scope məntiqinin yoxlanışı, həmçinin `bot.py` / `apscheduler` axını ilə tanışlıq.
+  - **Təhlükəsizlik və sənədləşmə:** Məhdudiyyətlərin (multi-user, auto-sync) qeydi, arxitektur diaqram/təqdimat düzəlişləri və sual-cavab hazırlığı.
 
-* **Ülkər (`ulkerabduhelimova-cloud`):**
-  * **Backend:** Telegram bot komandaları və əsas loqika (`bot.py`)
-  * **Verilənlər bazası və planlayıcı:** SQLite strukturu (`storage.py`) və 24s/1s avtomatik xatırlatma (`scheduler.py`)
-  * **Təhlükəsizlik və mühit (DevOps):** GitHub reposunun idarəsi, `.gitignore`, `.env.example` şablonu və asılılıqların sazlanması (`requirements.txt`)
-  * **Test:** Telegram üzərindən funksional yoxlama (`/start`, `/add`, `/list`, `/del`)
-
-* **Bikə (`abdullayevabike2007-collab`):**
-  * **Backend və konfiqurasiya:** Konfiqurasiya modulu (`config.py`) və icazəli istifadəçi (`ALLOWED_USER_IDS`) yoxlama mexanizmi
-  * **DevOps və konteynerləşdirmə:** `Dockerfile`, `docker-compose.yml` və `restart: unless-stopped` sazlanması
-  * **Deployment:** Ubuntu VM-də Docker mühitinin qurulması, `.env` konfiqurasiyası və botun işə salınması
-  * **Sənədləşmə:** `README.md` təlimatı və arxitektura diaqramı
+## Məhdudiyyətlər və növbəti addımlar
+- `/classroom` komandası vasitəsilə aktiv və vaxtı bitmiş (`dueDate < now`) tapşırıqların ayrılması.
+- `/list` ilə Classroom-un avtomatik sinxronizasiyası və multi-user OAuth dəstəyi.
