@@ -2,7 +2,7 @@
 
 Telegram üzərindən işləyən, tələbələrin tapşırıq və deadline-larını izləməyə kömək edən botdur. Lokal siyahı idarəetməsini (`bot.py`), planlı fon yoxlamasını (`apscheduler`) və Google Classroom API v1-dən (`classroom.py`) yalnız oxuma (`readonly`) icazəsi ilə kurs/tapşırıq məlumatlarının çəkilməsini birləşdirir.
 
-- **Bot adı / istifadəçi adı:** `@student_assistant_bot` *(əgər fərqlidirsə, real username ilə əvəz edin)*
+- **Bot adı / istifadəçi adı:** `@student_assistant_bot` 
 
 ## Nə ilə yazılıb?
 - **Dil / Mühit:** Python
@@ -17,16 +17,16 @@ Telegram üzərindən işləyən, tələbələrin tapşırıq və deadline-ları
 3. **Lokal işə salma:** asılılıqları quraşdırıb `bot.py`-ni başladın.
 4. **Docker ilə işə salma:** `docker compose up -d --build` (və ya `Dockerfile` ilə yığım) vasitəsilə konteyneri işə salın.
 
-## Komanda və iş bölgüsü (50/50 — Bərabər Mürəkkəblik)
-Hər iki üzv Git, mühit/Docker, kod/API, təhlükəsizlik və sənədləşmə istiqamətlərinin hamısında eyni çətinlik səviyyəsində iştirak edib:
+## Komanda və iş bölgüsü 
 
-- **Ülkər (`ulkerabduhelimova-cloud`) — 50%**
+
+- **Ülkər (`ulkerabduhelimova-cloud`) —
   - **Git:** Branch açma, commit/push sinxronizasiyası, `.gitignore` və `.env.example` yoxlanışı.
   - **Mühit / Docker:** Konteynerin (`a50d86c0af07`) restart, log və mühit dəyişənlərinin ilkin yoxlanışı.
   - **Kod və API:** `bot.py` əmrlərinin (`/start`, `/add`, `/list`, `/del`) sınağı və `classroom.py` çağırış axınının nəzərdən keçirilməsi.
   - **Təhlükəsizlik və sənədləşmə:** Token/secret yenilənməsindən sonra lokal test qeydləri, README-nin bir hissəsi və demo ssenarisi.
 
-- **Bikə (`abdullayevabike2007-collab`) — 50%**
+- **Bikə (`abdullayevabike2007-collab`) — 
   - **Git:** PR/commit nəzarəti, fayl təmizliyi, versiya və konfiqurasiya uyğunluğu.
   - **Mühit / Docker:** `Dockerfile` / `docker-compose` uyğunluğunun yoxlanışı, log izləmə və açar rotasiyasından sonra mühitin təsdiqi.
   - **Kod və API:** `classroom.py` və OAuth2 `readonly` scope məntiqinin yoxlanışı, həmçinin `bot.py` / `apscheduler` axını ilə tanışlıq.
